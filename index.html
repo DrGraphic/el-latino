@@ -748,7 +748,7 @@ const P=[
  ['yogur','Mango yogurt','Yogur de mango',80,38,'clamp(48px,5.2vw,82px)',-6,'#F5C94A'],
  ['nata','Nata','Nata',84,68,'clamp(84px,9.5vw,140px)',-7,'#FBF6EA']];
 const mob=matchMedia('(max-width:900px)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MP=[[1,9],[26,7],[70,8],[2,80],[84,76],[40,84]];
+const MP=[[12,6.5],[3,30],[14,80],[74,2.5],[86,29],[77,79]];
 const lang=()=>document.documentElement.lang==='es'?2:1;
 st.innerHTML='<canvas class="fh-fx" aria-hidden="true"></canvas>'+P.map(([k,en,es,x,y,w,r],i)=>{const [mx,my]=mob?MP[i]:[x,y];return `<button type="button" class="fh-pk" data-k="${k}" data-i="${i}" style="left:${mx}%;top:${my}%;--w:${w};--r:${r}deg;--d:${(5.2+i*.55).toFixed(2)}s;--dl:${(-i*1.1).toFixed(1)}s"><img src="assets/pk-${k}.webp?v=2" alt="" draggable="false"></button>`}).join('');
 const btns=[...st.querySelectorAll('.fh-pk')];
