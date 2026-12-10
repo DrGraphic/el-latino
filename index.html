@@ -185,8 +185,10 @@ a{color:inherit}
 .close .drgw:hover img,.close .drgw:focus-visible img{opacity:1}
 footer{background:#02114a;color:#9fb2d8;font-size:13px;text-align:center;padding:18px}
 .wa{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
+/* scroll reveal: gentle bounce, same as Kiosco */
+.rv{opacity:0;translate:0 23px;rotate:var(--rr,-1.25deg);scale:.97}
+.rv.in{animation:pkdrop .85s cubic-bezier(.2,.9,.3,1.1) var(--rd,0ms) both}
+@keyframes pkdrop{0%{opacity:0;translate:0 23px;rotate:var(--rr,-1.25deg);scale:.97}45%{opacity:1;translate:0 -5.5px;rotate:calc(var(--rr,-1.25deg) * -.45);scale:1.01}72%{translate:0 2px;rotate:calc(var(--rr,-1.25deg) * .18);scale:.9975}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
 @media (max-width:900px){
  .nums{grid-template-columns:repeat(2,1fr)}
  .looks{grid-template-columns:repeat(2,1fr)}
@@ -198,7 +200,7 @@ footer{background:#02114a;color:#9fb2d8;font-size:13px;text-align:center;padding
  .hero .elogo img{height:40px}
  .lang button{min-width:72px}
 }
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;rotate:none;scale:none}.rv.in{animation:none}html{scroll-behavior:auto}}
 /* product scroll header (same build as Kiosco's flavor header) */
 .flv{position:relative;background:var(--pale)}
 .flv-pin{position:relative;padding:28px 18px 40px}
@@ -453,7 +455,7 @@ footer{background:#02114a;color:#9fb2d8;font-size:13px;text-align:center;padding
 .nums.svcs .c2{background:linear-gradient(160deg,rgba(18,52,160,.86) 0%,rgba(4,26,111,.9) 100%)}
 .nums.svcs .c3{background:linear-gradient(160deg,rgba(246,48,48,.86) 0%,rgba(200,0,0,.86) 100%)}
 .nums.svcs .c4{background:linear-gradient(160deg,rgba(92,168,232,.86) 0%,rgba(47,120,191,.86) 100%)}
-@media (hover:hover){.nums.svcs .num.svc.in:hover{transform:translateY(-4px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -14px 28px -18px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.16),0 26px 50px -12px rgba(4,26,111,.36)}}
+@media (hover:hover){.nums.svcs .num.svc:not(.rv):hover{transform:translateY(-4px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -14px 28px -18px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.16),0 26px 50px -12px rgba(4,26,111,.36)}}
 @media (prefers-reduced-transparency:reduce){.nums.svcs .num.svc{-webkit-backdrop-filter:none;backdrop-filter:none}.nums.svcs .c1{background:#E0A000}.nums.svcs .c2{background:#041A6F}.nums.svcs .c3{background:#D60000}.nums.svcs .c4{background:#2F78BF}}
 @media (prefers-contrast:more){.nums.svcs .num.svc::before,.nums.svcs .num.svc::after{display:none}}
 @media (prefers-reduced-motion:reduce){.nums.svcs .num.svc{transition:none}.nums.svcs .num.svc:hover{transform:none}}
@@ -748,8 +750,12 @@ fit();tick();if(document.fonts)document.fonts.ready.then(fit);
 })();
 /* reveal on scroll */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-const els=document.querySelectorAll('.band .wrap > *, .num, .look, .fact, .card, .step');els.forEach(e=>e.classList.add('rv'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))})();
+const all=[...document.querySelectorAll('.band .wrap > *, .num, .look, .fact, .card, .step')].filter(el=>!el.matches('script,style')&&!el.closest('header'));
+const els=all.filter(el=>!all.some(o=>o!==el&&el.contains(o)));
+let n=0;els.forEach(el=>{el.classList.add('rv');el.style.setProperty('--rr',(n++%2?1.25:-1.25)+'deg')});
+const io=new IntersectionObserver(es=>{let i=0;es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{const el=e.target;el.style.setProperty('--rd',Math.min(i++,5)*90+'ms');el.classList.add('in');io.unobserve(el);
+ el.addEventListener('animationend',function f(ev){if(ev.target!==el)return;el.classList.remove('rv','in');el.style.removeProperty('--rd');el.style.removeProperty('--rr');el.removeEventListener('animationend',f)})})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>io.observe(el))})();
 </script>
 <script>
 /* floating-pack hero */
