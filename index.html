@@ -155,6 +155,9 @@ a{color:inherit}
 @media(max-width:900px){.card.ugcc{grid-template-columns:1fr}.ugcv{min-height:0;aspect-ratio:9/16;max-width:340px;width:100%;justify-self:center}}
 .ugcv{align-self:start;width:100%;min-height:0;aspect-ratio:9/16}
 .ugcv video{object-fit:contain}
+/* UGC card, desktop: same layout as Kiosco */
+#servicios .card.ugcc .ugsub{margin:4px 0 2px;font:700 clamp(18px,2.1vw,22px)/1.25 Inter,sans-serif;color:var(--red);text-wrap:balance}
+@media(min-width:901px){.card.ugcc{align-items:stretch}.card.ugcc .ugcv{align-self:stretch;aspect-ratio:auto;height:100%;min-height:520px;max-width:none;width:100%}.card.ugcc .ugcv video{object-fit:cover}.card.ugcc .ugcv .ov{bottom:24%}.card.ugcc .ugcv .ov2{bottom:17%}}
 @media(max-width:900px){.card.ugcc{display:flex;flex-direction:column;gap:0}.card.ugcc .ugl{display:contents}.card.ugcc .ugl>*{order:1}.card.ugcc .ugl>*+*{margin-top:12px}.card.ugcc .ugl>h3{order:-2}.card.ugcc .ugl>.ugsub{order:-1}.card.ugcc .ugcv{order:0;margin:16px auto 20px;align-self:center}}
 .ugcv .ov{top:auto;bottom:28%;left:44%;transform:translateX(-50%) rotate(-4deg)}
 .ugcv .ov2{bottom:21%;left:44%;transform:translateX(-50%) rotate(2deg) scale(.8)}
