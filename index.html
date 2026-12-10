@@ -752,6 +752,7 @@ const MP=[[12,6.5],[3,30],[14,80],[74,2.5],[86,29],[77,79]];
 const lang=()=>document.documentElement.lang==='es'?2:1;
 st.innerHTML='<canvas class="fh-fx" aria-hidden="true"></canvas>'+P.map(([k,en,es,x,y,w,r],i)=>{const [mx,my]=mob?MP[i]:[x,y];return `<button type="button" class="fh-pk" data-k="${k}" data-i="${i}" style="left:${mx}%;top:${my}%;--w:${w};--r:${r}deg;--d:${(5.2+i*.55).toFixed(2)}s;--dl:${(-i*1.1).toFixed(1)}s"><img src="assets/pk-${k}.webp?v=2" alt="" draggable="false"></button>`}).join('');
 const btns=[...st.querySelectorAll('.fh-pk')];
+const fhPlace=()=>{if(st.dataset.moved)return;const m=(st.clientWidth||innerWidth)<=900;btns.forEach((b,i)=>{const [x,y]=m?MP[i]:[P[i][3],P[i][4]];b.style.left=x+'%';b.style.top=y+'%'})};fhPlace();addEventListener('resize',fhPlace);addEventListener('load',fhPlace);
 const label=()=>btns.forEach(b=>{const n=P[+b.dataset.i][lang()];b.setAttribute('aria-label',n+(lang()===2?': arrástralo o tócalo':': drag it or tap it'))});
 label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 /* sprites for solid pieces; liquids are drawn */
@@ -794,7 +795,7 @@ st.addEventListener('pointerdown',e=>{const b=e.target.closest('.fh-pk');if(!b)r
   if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;b.classList.add('drag')}
   acc+=Math.hypot(dx,dy);if(!still&&acc>28){const n=Math.min(liq?6:3,Math.floor(acc/28)*(liq?3:1));acc=0;const [mx,my]=mouth(b);spawn(k,mx,my,dx,dy,n)}
   const x=Math.max(-B.width*.3,Math.min(S.width-B.width*.7,ev.clientX-S.left-ox)),y=Math.max(-B.height*.2,Math.min(S.height-B.height*.6,ev.clientY-S.top-oy));
-  b.style.left=x/S.width*100+'%';b.style.top=y/S.height*100+'%'};
+  b.style.left=x/S.width*100+'%';b.style.top=y/S.height*100+'%';st.dataset.moved=1};
  const up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);if(moved)b.classList.remove('drag')};
  b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
 st.addEventListener('keydown',e=>{const b=e.target.closest('.fh-pk');if(b&&!still&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const k=kindOf(b),[mx,my]=mouth(b);spawn(k,mx,my,0,0,k[0]==='#'?22:6)}});
